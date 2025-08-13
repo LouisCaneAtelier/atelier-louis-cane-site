@@ -1,0 +1,152 @@
+/* ------------
+  Atelier Louis Cane — styles
+-------------*/
+:root{
+  --bg:#faf8f3;
+  --ink:#121212;
+  --muted:#5e5e5e;
+  --gold:#b89d5d;
+  --line:#e7e1d3;
+  --card:#ffffff;
+  --radius:18px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3{
+  font-family:'Playfair Display', Georgia, serif;
+  line-height:1.2;
+  margin:0 0 .6rem 0;
+}
+h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:700}
+h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600}
+h3{font-size:1.25rem;font-weight:600}
+
+.muted{color:var(--muted)}
+
+.container{width:min(1120px,92vw);margin-inline:auto}
+
+.section{padding:72px 0;border-top:1px solid var(--line)}
+.section:first-of-type{border-top:0}
+
+.link{
+  color:var(--ink);
+  text-underline-offset:3px;
+  text-decoration-color:rgba(184,157,93,.5);
+}
+.link:hover{color:var(--ink);text-decoration-color:var(--gold)}
+
+.btn{
+  display:inline-block;
+  padding:.9rem 1.2rem;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:600;
+  letter-spacing:.2px;
+  border:1.5px solid var(--ink);
+  transition:.2s ease;
+}
+.btn-primary{
+  background:var(--ink);
+  color:#fff;
+  border-color:var(--ink);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.btn-ghost{
+  background:transparent;
+  border-color:var(--gold);
+  color:var(--ink);
+}
+.btn-ghost:hover{background:rgba(184,157,93,.12)}
+
+/* HEADER */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,248,243,.92);
+  backdrop-filter:saturate(1.2) blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;
+}
+.brand-title{
+  font-family:'Playfair Display', Georgia, serif;
+  font-weight:700;letter-spacing:.4px;font-size:1.2rem;
+}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500}
+.nav a:hover{color:var(--gold)}
+
+.nav-toggle{
+  display:none;gap:6px;background:transparent;border:0;cursor:pointer;
+}
+.nav-line{display:block;width:22px;height:2px;background:var(--ink)}
+
+/* HERO */
+.hero{
+  position:relative;min-height:72vh;display:grid;place-items:center;
+}
+.hero-media{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(to bottom, rgba(250,248,243,.4), rgba(250,248,243,.95)),
+    url('https://picsum.photos/1600/1100?grayscale&random=8');
+  background-size:cover;background-position:center;
+  filter:saturate(0.9);
+}
+.hero-content{position:relative;text-align:center;padding:96px 0}
+.hero-title{margin-bottom:12px}
+.hero-sub{color:var(--muted);max-width:720px;margin:0 auto 22px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.br-md{display:none}
+
+/* ABOUT */
+.grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.about-media img{width:100%;height:auto;border-radius:var(--radius);display:block;box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.about-copy .link{display:inline-block;margin-top:8px}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.05)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.card-body{padding:16px 16px 18px}
+.card-body p{margin:.2rem 0 .6rem}
+
+/* PROJECTS */
+.masonry{columns:3 300px;column-gap:18px;margin-top:12px}
+.tile{break-inside:avoid;border-radius:var(--radius);overflow:hidden;margin-bottom:18px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.05)}
+.tile img{width:100%;height:auto;display:block}
+
+/* CONTACT */
+.contact .contact-list{list-style:none;padding:0;margin:8px 0 0}
+.form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);padding:18px;border-radius:var(--radius);box-shadow:0 10px 24px rgba(0,0,0,.05)}
+.form label{display:grid;gap:6px;font-weight:600}
+input,textarea{
+  width:100%;padding:.9rem;border-radius:12px;border:1px solid #d6d0c4;background:#fff;font:inherit
+}
+input:focus,textarea:focus{outline:2px solid color-mix(in srgb, var(--gold) 45%, transparent)}
+
+/* FOOTER */
+.site-footer{border-top:1px solid var(--line);padding:22px 0 28px;color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+
+/* RESPONSIVE */
+@media (max-width: 1000px){
+  .grid-2{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width: 820px){
+  .br-md{display:inline}
+  .nav{position:absolute;top:60px;right:4vw;background:var(--card);padding:12px 14px;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.1);display:none;flex-direction:column;gap:12px}
+  .nav.open{display:flex}
+  .nav-toggle{display:flex}
+}
